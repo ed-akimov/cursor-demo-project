@@ -1,0 +1,60 @@
+---
+description: Core conventions for the Cursor demo quiz dashboard
+globs:
+alwaysApply: true
+---
+
+# Cursor demo project — core rules
+
+## Project context
+This is a tiny vanilla JavaScript + Vite app used to demo Cursor features
+(Tab autocomplete, Edit, Agent, project-wide search and tests).
+It is intentionally beginner-friendly. Keep it that way.
+
+## Tech stack
+- Language: ES modules JavaScript (no TypeScript).
+- Build/dev server: Vite.
+- Tests: Vitest (`npm test`, `npm run test:watch`).
+- Linter: ESLint (`npm run lint`).
+- No frameworks (no React, Vue, etc.). Render UI with plain DOM APIs.
+
+## Code style
+- Prefer `const`; use `let` only when reassignment is required. Never use `var`.
+- Use small pure functions in `src/utils/` and export them by name.
+- Use arrow functions for callbacks, named `function` declarations for exports.
+- Keep one component or utility per file; filename matches the export.
+- Use double quotes only inside JSON; use single quotes in JS.
+- No trailing semicolons inside template literals; keep semicolons everywhere else.
+- Avoid `any`-like patterns: if a value can be missing, handle it explicitly.
+
+## File organization
+- `src/app.js` — entry point and top-level rendering.
+- `src/components/` — DOM-building functions that return an `HTMLElement`.
+- `src/utils/` — pure helpers, no DOM access, no side effects.
+- `src/data/` — static JSON fixtures.
+- `tests/` — Vitest tests, mirror the path of the file under test.
+
+## DOM rendering conventions
+- Components return a single root `HTMLElement`, never an HTML string.
+- Attach event listeners inside the component that owns the element.
+- Don't read or write `localStorage` / `sessionStorage` — keep state in memory.
+- Don't introduce a virtual DOM or templating library.
+
+## Quiz data
+- Treat `src/data/quizzes.json` as the source of truth for content.
+- See `quiz-data.mdc` for the exact shape and validation rules.
+
+## When fixing bugs
+- Reproduce the bug with a failing test first, then make it pass.
+- Don't silently change unrelated behavior — narrow the diff.
+- If a fix changes a public function signature, update all call sites.
+
+## When refactoring
+- Avoid large rewrites unless explicitly requested.
+- Prefer adding new helpers over editing many files at once.
+- Keep the public API of `utils/` stable; add new exports rather than renaming.
+
+## Communication
+- When proposing changes, briefly explain *why* before showing the diff.
+- If a requested change conflicts with these rules, surface the conflict
+  instead of silently breaking the convention.

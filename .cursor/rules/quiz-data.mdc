@@ -1,0 +1,51 @@
+---
+description: Shape and validation rules for src/data/quizzes.json
+globs: src/data/quizzes.json
+alwaysApply: false
+---
+
+# Quiz data rules (auto-attached to quizzes.json)
+
+This rule is automatically attached whenever the assistant edits
+`src/data/quizzes.json`. It defines the expected JSON shape and
+the invariants that must hold.
+
+## Top-level shape
+```json
+{
+  "productName": "string",
+  "version": "string",
+  "quizzes": [ /* Quiz[] */ ]
+}
+```
+
+## Quiz shape
+- `id`: lowercase kebab-case, globally unique across the file.
+- `title`: short human-readable string, sentence case.
+- `topic`: free-form short string; reuse existing topics where possible
+  so the filter dropdown stays compact.
+- `difficulty`: one of `"beginner" | "intermediate" | "advanced"`.
+- `estimatedMinutes`: positive integer, realistic (3–30).
+- `questions`: non-empty array of Question.
+
+## Question shape
+- `id`: short string, unique within its quiz (`q1`, `q2`, …).
+- `text`: full sentence ending with `?`.
+- `options`: array of 2–5 distinct strings.
+- `correctAnswer`: must be **exactly** one of the values in `options`
+  (string match, including punctuation and case).
+
+## Invariants the assistant must preserve
+- JSON stays valid (no trailing commas, no comments).
+- Two-space indentation, sorted alphabetically by key inside each object
+  is *not* required — keep the existing key order for readability.
+- Never duplicate a quiz `id`.
+- Never leave `options` with duplicates or fewer than two entries.
+- Never drift `correctAnswer` away from the literal string in `options`
+  (typos here silently break scoring).
+
+## When adding new quizzes
+- Append to the end of the `quizzes` array.
+- Use the same key order as existing quizzes for diff-friendliness.
+- If a new topic is introduced, mention it in the PR description /
+  commit message so the lecturer can point it out on screen.

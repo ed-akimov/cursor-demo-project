@@ -1,0 +1,43 @@
+---
+description: How to write and run tests in this project
+globs: tests/**/*.{js,ts}, src/**/*.test.{js,ts}
+alwaysApply: false
+---
+
+# Testing rules (auto-attached)
+
+This rule is attached automatically whenever Cursor touches a file
+that matches the globs above (test files in `tests/` or `*.test.js`
+co-located with sources).
+
+## Framework
+- Use **Vitest**. Import primitives directly:
+  `import { describe, it, expect } from 'vitest'`.
+- Run with `npm test` (single run) or `npm run test:watch` (interactive).
+- Tests live in `tests/` and mirror the source path:
+  `src/utils/score.js` → `tests/score.test.js`.
+
+## Structure
+- Top-level `describe` per function or module under test.
+- Nested `describe` blocks for distinct behaviors are allowed.
+- One assertion concept per `it` block. Name `it` blocks as
+  *"returns / throws / does X when Y"*.
+- Prefer `expect(...).toEqual(...)` for objects/arrays,
+  `toBe(...)` for primitives, `toThrow(...)` for errors.
+
+## What to cover
+- Happy path with realistic input.
+- Edge cases: empty arrays, missing fields, zero/negative numbers.
+- Error paths: invalid types should throw `TypeError` (see `calculateScore`).
+- When fixing a bug, add a regression test that fails *before* the fix.
+
+## What to avoid
+- No network calls, no `fetch`, no real DOM access in unit tests.
+  If DOM is needed, document why and keep it minimal with `jsdom`.
+- No snapshot tests for trivial values.
+- Don't import production fixtures (`src/data/quizzes.json`) directly;
+  build small inline fixtures inside the test.
+
+## Coverage targets
+- `src/utils/**` is pure logic and must stay at or near 100% covered.
+- `src/components/**` may be covered indirectly through smoke tests only.

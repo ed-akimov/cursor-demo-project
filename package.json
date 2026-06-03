@@ -1,0 +1,19 @@
+{
+  "name": "cursor-demo-project",
+  "version": "1.0.0",
+  "description": "Small project for demonstrating Cursor features: Tab completion, Edit, Agent, project search and tests.",
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src tests --ext .js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "vitest": "latest",
+    "eslint": "latest"
+  },
+  "devDependencies": {}
+}

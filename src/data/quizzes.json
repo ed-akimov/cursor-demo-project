@@ -1,0 +1,67 @@
+{
+  "productName": "Qomp Club Demo",
+  "version": "1.0",
+  "quizzes": [
+    {
+      "id": "http-basics",
+      "title": "HTTP basics",
+      "topic": "Web architecture",
+      "difficulty": "beginner",
+      "estimatedMinutes": 6,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What does HTTP status code 404 usually mean?",
+          "options": [
+            "The request was successful",
+            "The requested resource was not found",
+            "The server accepted the request for processing",
+            "The request body was too large",
+            "The server encountered an internal error",
+            "The server is temporarily unavailable",
+            "The client sent an unauthorized request"
+          ],
+          "correctAnswer": "The requested resource was not found"
+        },
+        {
+          "id": "q2",
+          "text": "Which HTTP method is usually used to partially update a resource?",
+          "options": ["GET", "POST", "PATCH", "TRACE"],
+          "correctAnswer": "PATCH"
+        },
+        {
+          "id": "q3",
+          "text": "Which HTTP method is usually used to delete a resource?",
+          "options": ["GET", "POST", "DELETE", "TRACE"],
+          "correctAnswer": "DELETE"
+        },
+        {
+          "id": "q4",
+          "text": "Which HTTP method is usually used to create a resource?",
+          "options": ["GET", "POST", "DELETE", "TRACE"],
+          "correctAnswer": "POST"
+        }
+      ]
+    },
+    {
+      "id": "api-design",
+      "title": "API design",
+      "topic": "System analysis",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 8,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What is one common reason to use cursor pagination?",
+          "options": [
+            "To make every API response public",
+            "To avoid problems when data changes between page requests",
+            "To disable sorting completely",
+            "To replace authentication"
+          ],
+          "correctAnswer": "To avoid problems when data changes between page requests"
+        }
+      ]
+    }
+  ]
+}
